@@ -58,7 +58,7 @@ def test_fourier_integral_at_zero(interpolation_mode: str):
     frequencies = np.array([-2., -0.5, 0.1, 1., 3.])
     values = np.array([1.+2j, 2.+3j, 4.-1j, 1.-2j, 0.+1j])
     if interpolation_mode == InterpolationMode.LINEAR.value:
-        expected = np.trapz(values, frequencies)
+        expected = np.sum(np.diff(frequencies) * (values[:-1] + values[1:]) / 2)
     else:
         expected = (PchipInterpolator(frequencies, values.real).integrate(frequencies[0], frequencies[-1])
                     + 1j * PchipInterpolator(frequencies, values.imag).integrate(frequencies[0], frequencies[-1]))
